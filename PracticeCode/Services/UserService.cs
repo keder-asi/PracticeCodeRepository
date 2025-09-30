@@ -1,0 +1,25 @@
+﻿using PracticeCode.Models;
+using PracticeCode.Repository;
+
+namespace PracticeCode.Services
+{
+    public class UserService
+    {
+        public readonly UserRepository _repository;
+        public UserService(UserRepository repository) {
+            _repository = repository;
+        }
+
+        public void Add()
+        {
+            var user = new User
+            {
+                UserId = Guid.NewGuid().ToString(),
+                Name = "Kent",
+                Email = "sample@mail.com"
+            };
+
+            _repository.Add(user);
+        }
+    }
+}
